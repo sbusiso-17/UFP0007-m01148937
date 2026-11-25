@@ -1,6 +1,6 @@
 class Equipment:
-    def __init__(self, name, id, days):
-        self.__name = name
+    def __init__(self, student_name, id, days):
+        self.__student_name = student_name
         self.__id = id
         self.__days = days
 
@@ -12,12 +12,12 @@ class Equipment:
     def reserve(self):
         if self.__availability == True:
             self.__availability = False
-            print(f"{self.__name} (ID: {self.__id}) has been reserved.")
+            print(f"{self.__student_name} has reserved equipment number ID: {self.__id} .")
         else:
-            print(f"{self.__name} (ID: {self.__id}) is not available for reservation.")
+            print(f"Sorry {self.__student_name} (ID: {self.__id}) is not available for reservation.")
 
     def display_info(self):
-        print(f"Equipment Name: {self.__name}")
+        print(f"Student Name: {self.__student_name}")
         print(f"Equipment ID: {self.__id}")
         print(f"Availability: {self.__availability}")
 
@@ -42,9 +42,9 @@ class Equipment:
 
     def return_equipment(self):
         self.__availability = True
-        print(f"{self.__name} (ID: {self.__id}) has been returned.")
+        print(f"{self.__student_name} has returned equipment number ID: {self.__id}.")
 
-student = Equipment("Laptop", "E001", 7)
+student = Equipment("Jacob", "E001", 7)
 student.set_availability(True)
 student.display_info()
 student.reserve()
