@@ -4,9 +4,10 @@ class Equipment:
         self.__id = id
         self.__days = days
 
+    
+
 class IpadEquipment(Equipment):
-    def __init__(self,name, id, days):
-        super().__init__(name, id, days)
+    def 
 
 class laptopEquipment(Equipment):
    def __init__(self,name, id, days):

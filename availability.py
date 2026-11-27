@@ -1,6 +1,6 @@
 def set_availability(self, availability):
         self.__availability = True
-        self.availability = availability
+        self.__availability = availability
 
  def get_availability(self):
         return self.__availability

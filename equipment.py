@@ -1,0 +1,48 @@
+class Equipment:
+    def __init__(self, student_name, equipment_id, base_days):
+        self.__student_name = student_name
+        self.__equipment_id = equipment_id
+        self.__base_days = base_days
+
+    def id(self):
+        return self.__equipment_id
+
+    def name(self):
+        return self.__student_name
+
+    def reserve(self):
+        print(f"{self.__student_name} has reserved equipment number ID: {self.__equipment_id} .")
+
+    def return_equipment(self):
+        print(f"{self.__student_name} has returned equipment number ID: {self.__equipment_id}.")
+
+    def days(self):
+        return self.__base_days
+        
+    def remove_days(self):
+        self.__base_days-= 1
+
+ class IpadEquipment(Equipment):
+    def days(self):
+        return super().days() + 5
+
+    def check_days(self):
+        if super().days() <= 0:
+            print(f"The equipment id {super().id()} is overdue from student {super().name()}.")
+
+class laptopEquipment(Equipment):
+    def days(self):
+        return super().days() + 3
+
+    def check_days(self):
+        if super().days() <= 0:
+            print(f"The equipment id {super().id()} is overdue from student: {super().name()}.")
+    
+
+class ArduinoEquipment(Equipment):
+    def days(self):
+        return super().days() + 1
+
+    def check_days(self):
+        if super().days() <= 0:
+            print(f"The equipment id: {super().id()} is overdue from student: {super().name()}.")
