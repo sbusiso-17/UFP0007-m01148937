@@ -9,3 +9,4 @@ def display_info(self):
         print(f"Student Name: {self.__student_name}")
         print(f"Equipment ID: {self.__id}")
         print(f"Availability: {self.__availability}")
+
