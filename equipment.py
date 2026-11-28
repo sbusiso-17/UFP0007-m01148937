@@ -4,31 +4,26 @@ class Equipment:
         self.__equipment_id = equipment_id
         self.__base_days = base_days
 
-    def id(self):
+    def get_equipment_id(self):
         return self.__equipment_id
 
-    def name(self):
+    def get_student_name(self):
         return self.__student_name
-
-    def reserve(self):
-        print(f"{self.__student_name} has reserved equipment number ID: {self.__equipment_id} .")
-
-    def return_equipment(self):
-        print(f"{self.__student_name} has returned equipment number ID: {self.__equipment_id}.")
 
     def days(self):
         return self.__base_days
-        
-    def remove_days(self):
-        self.__base_days-= 1
 
- class IpadEquipment(Equipment):
+    def remove_days(self):
+        self.__base_days -= 1
+
+        
+class IpadEquipment(Equipment):
     def days(self):
         return super().days() + 5
 
     def check_days(self):
         if super().days() <= 0:
-            print(f"The equipment id {super().id()} is overdue from student {super().name()}.")
+            print(f"The equipment id {super().get_equipment_id()} is overdue from student {super().get_student_name()}.")
 
 class laptopEquipment(Equipment):
     def days(self):
@@ -36,7 +31,7 @@ class laptopEquipment(Equipment):
 
     def check_days(self):
         if super().days() <= 0:
-            print(f"The equipment id {super().id()} is overdue from student: {super().name()}.")
+            print(f"The equipment id {super().get_equipment_id()} is overdue from student: {super().get_student_name()}.")
     
 
 class ArduinoEquipment(Equipment):
@@ -45,4 +40,4 @@ class ArduinoEquipment(Equipment):
 
     def check_days(self):
         if super().days() <= 0:
-            print(f"The equipment id: {super().id()} is overdue from student: {super().name()}.")
+            print(f"The equipment id: {super().get_equipment_id()} is overdue from student: {super().get_student_name()}.")
