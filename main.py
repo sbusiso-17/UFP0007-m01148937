@@ -74,6 +74,7 @@ def main():
                         equipmentId = input("Enter Equipment id: ")
                         if loaned_already(equipments,equipmentId) == True:
                             print("This equipment has already been loaned out")
+                            reserved = True
                         else:
                             days = ask_days("Enter number of days: ")
                             equipments.append(ipadEquipment(studentName, equipmentId, days))
@@ -83,6 +84,7 @@ def main():
                         equipmentId = input("Enter Equipment id: ")
                         if loaned_already(equipments,equipmentId) == True:
                             print("This equipment has already been loaned out")
+                            reserved = True
                         else:
                             days = ask_days("Enter number of days: ")
                             equipments.append(laptopEquipment(studentName, equipmentId, days))
@@ -93,6 +95,7 @@ def main():
                         equipmentId = input("Enter Equipment id: ")
                         if loaned_already(equioments,equipmentId) == True:
                             print("This equipment has already been loaned out")
+                            reserved =True
                         else:
                             days = ask_days("Enter number of days: ")
                             equipments.append(arduinoEquipment(studentName, equipmentId, days))
