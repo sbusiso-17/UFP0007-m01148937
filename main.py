@@ -44,7 +44,7 @@ def ask_days(prompt):
 
 def show_all(equipments):
     for e in equipments:
-        print(f"{e.get_student_name()} - Equipment ID: {e.get_equipment_id()} days: {e.days()} left")
+        print(f"{e.get_student_name()} - Equipment ID: {e.get_equipment_id()}, days: {e.days()} left")
 
 def find_loans(equipments, name):
     for e in equipments:
@@ -60,7 +60,7 @@ def main():
         if choice == "1":
             show_all(equipments)
         elif choice == "2":
-            studentName = input("Enter your name: ")
+            studentName = input("Enter your full name(including middle name): ")
             reserved = False
             while reserved == False:
                     equipmentName = input("Enter equipment type (Ipad, Laptop, Arduino): ")
@@ -88,17 +88,19 @@ def main():
                 
 
         elif choice == "3":
-            studentName = input("Enter your name: ")
+            studentName = input("Enter your full name(including middle name): ")
             equipmentId = input("Enter Equipment ID: ")
+            returned= False
             for e in equipments:
                 if e.get_equipment_id().lower() == equipmentId.lower() and e.get_student_name().lower() == studentName.lower():
                     equipments.remove(e)
                     print(f"Equipment returned by {studentName}.")
-                else:
-                    print("Equipment not found.")
+                    returned = True
+            if not returned:
+                print("Could not find a student with the equipment id entered")
 
         elif choice == "4":
-            studentName = input("Enter your name: ")
+            studentName = input("Enter your full name(including middle name): ")
             equipmentId = input("Enter Equipment ID: ")
             for e in equipments:
                 if e.get_equipment_id().lower() == equipmentId.lower() and e.get_student_name().lower() == studentName.lower():
