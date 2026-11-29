@@ -1,17 +1,17 @@
 import csv
 
-from equipment import Equipment, IpadEquipment, laptopEquipment, ArduinoEquipment
+from equipment import Equipment, ipadEquipment, laptopEquipment, arduinoEquipment
 
 FILENAME = "equipments.csv"
 
 def make_equipments(row):
     studentName, equimentId, days = row[1], row[2], int(row[3])
     if row[0].lower() == "ipad":
-        return IpadEquipment(studentName, equimentId, days)
+        return ipadEquipment(studentName, equimentId, days)
     elif row[0].lower() == "laptop":
         return laptopEquipment(studentName, equimentId, days)
     elif row[0].lower() == "arduino":
-        return ArduinoEquipment(studentName, equimentId, days)    
+        return arduinoEquipment(studentName, equimentId, days)    
 
 def load_equipments(filename):
     equipments = []
@@ -46,9 +46,15 @@ def show_all(equipments):
     for e in equipments:
         print(f"{e.get_student_name()} - Equipment ID: {e.get_equipment_id()}, days: {e.days()} left")
 
-def find_loans(equipments, name):
+def find_loans(equipments, studentName):
     for e in equipments:
-        if e.get_student_name().lower() == name.lower() and e.get_equipment_id().lower() == name.lower():
+        if e.get_student_name().lower() == name.lower():
+            return True
+    return False
+
+def loaned_already(equipments, equipmentId):
+    for e in equipments:
+        if e.get_equipment_id().lower() == equipmentId.lower():
             return True
     return False
 
@@ -66,21 +72,32 @@ def main():
                     equipmentName = input("Enter equipment type (Ipad, Laptop, Arduino): ")
                     if equipmentName.lower() == "ipad":
                         equipmentId = input("Enter Equipment id: ")
-                        days = ask_days("Enter number of days: ")
-                        equipments.append(laptopEquipment(studentName, equipmentId, days))
-                        reserved = True
-                    
+                        if loaned_already(equipments,equipmentId) == True:
+                            print("This equipment has already been loaned out")
+                        else:
+                            days = ask_days("Enter number of days: ")
+                            equipments.append(ipadEquipment(studentName, equipmentId, days))
+                            reserved = True
+
                     elif equipmentName.lower() == "laptop":
                         equipmentId = input("Enter Equipment id: ")
-                        days = ask_days("Enter number of days: ")
-                        equipments.append(laptopEquipment(studentName, equipmentId, days))
-                        reserved = True
+                        if loaned_already(equipments,equipmentId) == True:
+                            print("This equipment has already been loaned out")
+                        else:
+                            days = ask_days("Enter number of days: ")
+                            equipments.append(laptopEquipment(studentName, equipmentId, days))
+                            reserved = True
+                        
                        
                     elif equipmentName.lower() == "arduino":
                         equipmentId = input("Enter Equipment id: ")
-                        days = ask_days("Enter number of days: ")
-                        equipments.append(laptopEquipment(studentName, equipmentId, days))
-                        reserved = True
+                        if loaned_already(equioments,equipmentId) == True:
+                            print("This equipment has already been loaned out")
+                        else:
+                            days = ask_days("Enter number of days: ")
+                            equipments.append(arduinoEquipment(studentName, equipmentId, days))
+                            reserved = True
+                        
                     
                     else:
                         print("Invalid equipment type. Please choose from Ipad, Laptop, or Arduino.")
