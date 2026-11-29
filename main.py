@@ -1,4 +1,34 @@
+import csv
+
 from equipment import Equipment, IpadEquipment, laptopEquipment, ArduinoEquipment
+
+FILENAME = "equipments.csv"
+
+def make_equipments(row):
+    studentName, equimentId, days = row[1], row[2], int(row[3])
+    if row[0].lower() == "ipad":
+        return IpadEquipment(studentName, equimentId, days)
+    elif row[0].lower() == "laptop":
+        return laptopEquipment(studentName, equimentId, days)
+    elif row[0].lower() == "arduino":
+        return ArduinoEquipment(studentName, equimentId, days)    
+
+def load_equipments(filename):
+    equipments = []
+    try:
+        with open(filename, newline='') as f:
+            for row in csv.reader(f):
+                equipments.append(make_equipments(row))
+    except FileNotFoundError:
+        print(f"No saved loans yet.")
+    return equipments
+ 
+
+def save_equipments(equipments, filename):
+    with open(filename, 'w', newline='') as file:
+        writer = csv.writer(file)
+        for e in equipments:
+            writer.writerow(e.to_row())
 
 def ask_days(prompt):
     while True:
@@ -18,14 +48,14 @@ def show_all(equipments):
 
 def find_loans(equipments, name):
     for e in equipments:
-        if e.get_student_name().lower() == name.lower():
+        if e.get_student_name().lower() == name.lower() and e.get_equipment_id().lower() == name.lower():
             return True
     return False
 
 def main():
-    equipments = [IpadEquipment("John","001" , 10),]
+    equipments = load_equipments(FILENAME)
     while True:
-        print("1 View  2 Lend 3 Return 4 Search and check days left 5 Advance day  0 Exit")
+        print("1 View  2 Loan 3 Return 4 Search and Check Days left 5 Advance Day  0 Save and Exit")
         choice = input("Choice: ")
         if choice == "1":
             show_all(equipments)
@@ -33,10 +63,6 @@ def main():
             studentName = input("Enter your name: ")
             reserved = False
             while reserved == False:
-                if find_loans(equipments, studentName):
-                    print(f"{studentName} already has a loan.")
-                    reserved = True
-                else:
                     equipmentName = input("Enter equipment type (Ipad, Laptop, Arduino): ")
                     if equipmentName.lower() == "ipad":
                         equipmentId = input("Enter Equipment id: ")
@@ -84,7 +110,10 @@ def main():
         elif choice == "5":
             for e in equipments:
                 e.remove_days()
+                e.check_days()
         elif choice == "0":
+            save_equipments(equipments, FILENAME)
+            print("Equipments loaned:", len(equipments))
             break
         else:
             print("Please choose 1, 2 or 0.")

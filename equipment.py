@@ -25,6 +25,9 @@ class IpadEquipment(Equipment):
         if super().days() <= 0:
             print(f"The equipment id {super().get_equipment_id()} is overdue from student {super().get_student_name()}.")
 
+    def to_row(self):
+        return ["Ipad", super().get_student_name(), super().get_equipment_id(), super().days()]
+
 class laptopEquipment(Equipment):
     def days(self):
         return super().days() + 3
@@ -32,6 +35,8 @@ class laptopEquipment(Equipment):
     def check_days(self):
         if super().days() <= 0:
             print(f"The equipment id {super().get_equipment_id()} is overdue from student: {super().get_student_name()}.")
+    def to_row(self):
+        return ["Laptop", super().get_student_name(), super().get_equipment_id(), super().days()]
     
 
 class ArduinoEquipment(Equipment):
@@ -41,3 +46,6 @@ class ArduinoEquipment(Equipment):
     def check_days(self):
         if super().days() <= 0:
             print(f"The equipment id: {super().get_equipment_id()} is overdue from student: {super().get_student_name()}.")
+
+    def to_row(self):
+        return ["Arduino", super().get_student_name(), super().get_equipment_id(), super().days()]
