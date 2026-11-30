@@ -26,6 +26,10 @@ class Equipment:
 # Stores information for students loaning out an Ipad       
 class ipadEquipment(Equipment):
 
+# Returns the type of equipment loaned out which is Ipad in this case
+    def get_type(self):
+        return "Ipad"
+
 # Return days for ipads using day() from the parent as they get 5 extra days
     def days(self):
         return super().days() + 5
@@ -41,6 +45,11 @@ class ipadEquipment(Equipment):
 
 # Stores information for students loaning out a Laptop
 class laptopEquipment(Equipment):
+
+# Returns the type of equipment loaned out which is Laptop in this case
+    def get_type(self):
+        return "Laptop"
+    
 # Return days for ipads using day() from the parent as they get 5 extra days
     def days(self):
         return super().days() + 3
@@ -57,6 +66,10 @@ class laptopEquipment(Equipment):
 # Stores information for students loaning out an Arduino
 class arduinoEquipment(Equipment):
 
+# Returns the type of equipment loaned out which is Arduino in this case
+    def get_type(self):
+        return "Arduino"
+
 # Return days for arduino's using day() from the parent as they get 1 extra day
     def days(self):
         return super().days() + 1
@@ -70,4 +83,3 @@ class arduinoEquipment(Equipment):
     def to_row(self):
         return ["Arduino", super().get_student_name(), super().get_equipment_id(), super().days()]
 
-   
