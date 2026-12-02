@@ -76,7 +76,7 @@ def main():
             reserved = False
             # Keep asking until a loan is made
             while reserved == False:
-                    equipmentName = input("Enter equipment type (Ipad, Laptop, Arduino: ")
+                    equipmentName = input("Enter equipment type (Ipad, Laptop, Arduino): ")
                     #Steps for ipad loan
                     if equipmentName.lower() == "ipad":
                         equipmentId = input("Enter Equipment id: ")
