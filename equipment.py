@@ -30,7 +30,7 @@ class ipadEquipment(Equipment):
     def get_type(self):
         return "Ipad"
 
-# Return days for ipads using day() from the parent as they get 5 extra days
+# Return days for ipads using day() from the parent as they get 5 extra days because of demand
     def days(self):
         return super().days() + 5
     
@@ -50,7 +50,7 @@ class laptopEquipment(Equipment):
     def get_type(self):
         return "Laptop"
     
-# Return days for ipads using day() from the parent as they get 5 extra days
+# Return days for laptops using day() from the parent as they get 3 extra days because of demand
     def days(self):
         return super().days() + 3
 
@@ -70,7 +70,7 @@ class arduinoEquipment(Equipment):
     def get_type(self):
         return "Arduino"
 
-# Return days for arduino's using day() from the parent as they get 1 extra day
+# Return days for arduino's using day() from the parent as they get 1 extra day because of demand
     def days(self):
         return super().days() + 1
 
