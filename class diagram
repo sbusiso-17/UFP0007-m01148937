@@ -2,13 +2,13 @@
 |          Equipment        |
 +---------------------------+
 | - student_name            |
-| - equipment_id                            |
+| - equipment_id            |
 | - base_days               |
 +---------------------------+
 | + get_student_name()      |
 | + get_equipment_id()      |
 | + days()                  |
-| + remove_days()
+| + remove_days()           |
 +---------------------------+
               ^  inherits
       +-------+--------+

@@ -33,7 +33,7 @@ def save_equipments(equipments, filename):
         for e in equipments:
             writer.writerow(e.to_row())
 
-# Asking user to input the days they want to loan the equipment for which should be between 1 to 7 days inclusive and an integer
+# Asking user to input the days they want to loan the equipment for which should be an integer and between 1 to 7 days inclusive 
 def ask_days(prompt):
     while True:         # Continues to ask until user enters an appropriate number
         try:
@@ -45,7 +45,7 @@ def ask_days(prompt):
         except ValueError:
             print("Please type a whole number, for example 5.")     # Whole number check
 
-# Asking user to enter the type of equipment which should be between ipad, laptop, arduino
+# Asking user to enter the type of equipment which should be between ipad, laptop or arduino
 def appropriate_equipment(prompt):
     while True:         # Continues to ask until user enters an appropriate equipment
             value = input(prompt)
@@ -75,7 +75,7 @@ def loaned_already(equipments, equipmentId):
 
 # Main function keeps the menu showing until the user exits. It also saves and loads loans 
 def main():
-    equipments = load_equipments(FILENAME)
+    equipments = load_equipments(FILENAME)       # loading the loans from the csv file into the list
     # Keeps user in the menu until 0 is entered
     while True:
         print("1 View  2 Loan 3 Return 4 Search and Check Days left 5 Advance Day  0 Save and Exit")
@@ -85,7 +85,7 @@ def main():
             show_all(equipments)
     
         elif choice == "2":
-            # Loan ask for all the students information and stores in a list
+            # Loan ask for all the students information and stores it in a list
             reserved = False        
             while reserved == False :           # Keep asking until correct information is given and a loan is made
                     studentName = input("Enter your full name(including middle name) or 0 to go back to main menu: ")
@@ -108,7 +108,7 @@ def main():
                                 # Ask for the days as the final information before adding the ipad loan in the list
                                 # Uses testing check to ensure integer is entered and no exception
                                 days = ask_days("Enter number of days: ")
-                                equipments.append(ipadEquipment(studentName, equipmentId, days))
+                                equipments.append(ipadEquipment(studentName, equipmentId, days))    # stores the information in a new line in the list
                                 print("Equipment has been loaned out")
                                 reserved = True
 
@@ -140,7 +140,7 @@ def main():
         elif choice == "3":
             # Return asks for the student equipment id and full name to remove the information from the list and return the loan
             returned= False
-            while returned == False:        #keeps asking until correct information is given and a loan is returned
+            while returned == False:        # Keeps asking until correct information is given and a loan is returned
                 studentName = input("Enter your full name(including middle name) or 0 to go back to main menu: ")
                 # Incase of entering 2 by mistake creating a way of using 0 to escape without saving any data
                 if studentName == "0":
@@ -184,15 +184,15 @@ def main():
 
         elif choice == "5":
             # Advance one day removes one day from the system and displays what loans are overdue
-            dayAdvance = input("Enter 5 again to advance one day or enter anything to go back: ")
-            if dayAdvance == "5":         # ask to confirm to advance one day incase 5 was entered by mistake
+            dayAdvance = input("Enter 5 again to advance one day or enter any other key to cancel: ")
+            if dayAdvance == "5":         # Asks to confirm to advance one day incase 5 was entered by mistake
                 for e in equipments:
                     e.remove_days()
                     e.check_days()
                 print("One day has passed")
 
         elif choice == "0":
-            # Helps user exit the menu, saves all changes in the file and shows how many equipments are loaded
+            # Helps user exit the menu, saves all changes in the file and shows how many equipments are loaned
             save_equipments(equipments, FILENAME)
             print("Equipments loaned:", len(equipments))
             break

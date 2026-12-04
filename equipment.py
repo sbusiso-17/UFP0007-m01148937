@@ -5,13 +5,13 @@ class Equipment:
     def __init__(self, student_name, equipment_id, base_days):
         self.__student_name = student_name         # Stores number of days, the fullname of the student and the id of the equipment
         self.__equipment_id = equipment_id
-        self.__base_days = base_days               # Encapsulation: only used by this class
+        self.__base_days = base_days               # Encapsulation is only used by this class
 
 # Return the id of the equipment
     def get_equipment_id(self):
         return self.__equipment_id
 
-# Return full name of student loaning
+# Return full name of the student loaning
     def get_student_name(self):
         return self.__student_name
 
@@ -30,7 +30,7 @@ class ipadEquipment(Equipment):
     def get_type(self):
         return "Ipad"
 
-# Return days for ipads using day() from the parent as they get 5 extra days because of demand
+# Return days for ipads using day() from the parent class as they get 5 extra days because of demand
     def days(self):
         return super().days() + 5
     
@@ -50,7 +50,7 @@ class laptopEquipment(Equipment):
     def get_type(self):
         return "Laptop"
     
-# Return days for laptops using day() from the parent as they get 3 extra days because of demand
+# Return days for laptops using day() from the parent class as they get 3 extra days because of demand
     def days(self):
         return super().days() + 3
 
@@ -70,7 +70,7 @@ class arduinoEquipment(Equipment):
     def get_type(self):
         return "Arduino"
 
-# Return days for arduino's using day() from the parent as they get 1 extra day because of demand
+# Return days for arduino's using day() from the parent class as they get 1 extra day because of demand
     def days(self):
         return super().days() + 1
 
