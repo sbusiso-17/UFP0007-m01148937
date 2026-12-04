@@ -5,7 +5,7 @@ from equipment import Equipment, ipadEquipment, laptopEquipment, arduinoEquipmen
 # Name of the file where the equipment loans are saved
 FILENAME = "equipments.csv"
 
-#  Having one row int CSV file have the equipment loaned and the other informationg from the class
+#  Having one row in the CSV file have the equipment loaned and the other information from the class
 def make_equipments(row):
     studentName, equipmentId, days = row[1], row[2], int(row[3])
     if row[0].lower() == "ipad":
@@ -45,8 +45,9 @@ def ask_days(prompt):
         except ValueError:
             print("Please type a whole number, for example 5.")     # Whole number check
 
+# Asking user to enter the type of equipment which should be between ipad, laptop, arduino
 def appropriate_equipment(prompt):
-    while True:         # Continues to ask until user enters an appropriate number
+    while True:         # Continues to ask until user enters an appropriate equipment
             value = input(prompt)
             if value.lower() == "ipad" or value.lower() == "laptop" or value.lower() == "arduino":
                    return value
@@ -80,24 +81,25 @@ def main():
         print("1 View  2 Loan 3 Return 4 Search and Check Days left 5 Advance Day  0 Save and Exit")
         choice = input("Choice: ")
         if choice == "1":
-            # View prints every loan
+            # View displays every loan
             show_all(equipments)
     
         elif choice == "2":
-            # Keep asking until a loan is made
-            reserved = False
-            while reserved == False :
-                    # Loan ask for all the students information and stores in a list 
+            # Loan ask for all the students information and stores in a list
+            reserved = False        
+            while reserved == False :           # Keep asking until correct information is given and a loan is made
                     studentName = input("Enter your full name(including middle name) or 0 to go back to main menu: ")
                     # Incase of entering 2 by mistake creating a way of using 0 to escape without saving any data
                     if studentName == "0":
                         reserved = True
-                    elif is_number(studentName) == True:           # Ensures numbers are not entered
+                    elif is_number(studentName) == True:           # Ensures numbers are not entered apart from 0
                         print("Name can not be a digit. Please Enter your full name")
                     else: 
+                        # Ask for equipment name from the three options
                         equipmentName = appropriate_equipment("Enter equipment type (Ipad, Laptop, Arduino): ")
+                        # Steps for an ipad being loaned out
                         if equipmentName.lower() == "ipad":
-                            equipmentId = input("Enter Equipment id: ")
+                            equipmentId = input("Enter Equipment id: ")      # Ask for the equipment id
                             if loaned_already(equipments,equipmentId) == True:
                                 print("This equipment has already been loaned out")
                                 # Refuse the equipment id if the same equipment id is on loan already
@@ -122,7 +124,7 @@ def main():
                                 print("Equipment has been loaned out")
                                 reserved = True
                         
-                        # Same steps as Ipand and Laptop but for arduino equipment being loaned out 
+                        # Same steps as Ipad and Laptop but for arduino equipment being loaned out 
                         elif equipmentName.lower() == "arduino":
                             equipmentId = input("Enter Equipment id: ")
                             if loaned_already(equipments,equipmentId) == True:
@@ -136,18 +138,17 @@ def main():
                                 reserved = True
          
         elif choice == "3":
-            # Return asks for the student equipment id and full name to remove the information from the list
+            # Return asks for the student equipment id and full name to remove the information from the list and return the loan
             returned= False
-            while returned == False:
-                # Loan ask for all the students information and stores in a list 
+            while returned == False:        #keeps asking until correct information is given and a loan is returned
                 studentName = input("Enter your full name(including middle name) or 0 to go back to main menu: ")
                 # Incase of entering 2 by mistake creating a way of using 0 to escape without saving any data
                 if studentName == "0":
                     returned = True 
-                elif is_number(studentName) == True:           # Ensures numbers are not entered
+                elif is_number(studentName) == True:           # Ensures numbers are not entered apart from 0
                     print("Name can not be a digit. Please Enter your full name")
                 else:                  
-                    # Checking the list for the student's information and if found removes their details else displays an error message
+                    # Checking the list for the student's information and if found removes their details or else displays an error message
                     equipmentId = input("Enter Equipment id: ")
                     for e in equipments:
                         if e.get_equipment_id().lower() == equipmentId.lower() and e.get_student_name().lower() == studentName.lower():
@@ -159,18 +160,17 @@ def main():
                         returned = True
 
         elif choice == "4":
-            # Search and check days looks for a specifiv student"s loan using their information to check how many days are left and what equipment is owed
+            # Search and check days looks for a specific student loan using their information to check how many days are left and what equipment is owed
             found = False
-            while found == False:
-                # Loan ask for all the students information and stores in a list 
+            while found == False:                   # Keeps asking until correct information is entered and equipment is either found or not
                 studentName = input("Enter your full name(including middle name) or 0 to go back to main menu: ")
                 # Incase of entering 2 by mistake creating a way of using 0 to escape without saving any data
                 if studentName == "0":
                     found = True
-                elif is_number(studentName) == True:           # Ensures numbers are not entered
+                elif is_number(studentName) == True:           # Ensures numbers are not entered apart from 0
                     print("Name can not be a digit. Please Enter your full name") 
                 else:                  
-                    # Checking the list for the student's information and if found removes their details else displays an error message
+                    # Checking the list for the student's information and if found displays the equipment information and student name or else displays equipment not found
                     equipmentId = input("Enter Equipment id: ") 
                     for e in equipments:
                         if e.get_equipment_id().lower() == equipmentId.lower() and e.get_student_name().lower() == studentName.lower():
@@ -183,9 +183,9 @@ def main():
             3
 
         elif choice == "5":
+            # Advance one day removes one day from the system and displays what loans are overdue
             dayAdvance = input("Enter 5 again to advance one day or enter anything to go back: ")
-            if dayAdvance == "5":
-                # Advance one day removes one day from the system and displays what loans are overdue
+            if dayAdvance == "5":         # ask to confirm to advance one day incase 5 was entered by mistake
                 for e in equipments:
                     e.remove_days()
                     e.check_days()
@@ -197,7 +197,7 @@ def main():
             print("Equipments loaned:", len(equipments))
             break
         else:
-            # Displays message if user enters number outside the options and keeps the in the program
+            # Displays error message if user enters number outside the options and keeps the user in the program
             print("Please choose 1, 2, 3, 4, 5 or 0.")  
  
  
